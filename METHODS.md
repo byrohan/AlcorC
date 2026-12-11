@@ -73,7 +73,7 @@ The catalog parallax and this fit use the same Gaia observations. Their agreemen
 | UKIRT without parallax correction | 113.34 ± 10.19 | −7.26 ± 10.19 |
 | UKIRT corrected for Gaia parallax | 120.32 ± 10.19 | −11.95 ± 10.19 |
 
-The UKIRT-only errors assume 60 mas per date. The combined fit uses 100 mas for UKIRT, and the reject-table sensitivity test uses 300 mas per position. All three UKIRT observations sit about 90–97 mas north of the fitted Gaia track, which includes the Earth’s barycentric motion. This shared offset may explain why the combined northward slope differs from Gaia by about two formal standard errors. The [positions file](results/positions.csv) reports both coordinates and residuals.
+The UKIRT-only errors assume 60 mas per date. The combined fit uses 100 mas for UKIRT, and the reject-table sensitivity test uses 300 mas per position. All three UKIRT observations sit about 90–97 mas north of the fitted Gaia track, which includes the Earth’s barycentric motion. This shared offset may explain why the combined northward slope differs from Gaia by about two formal standard errors. The [positions file](results/positions.csv) reports both coordinates and residuals. The [local calibration test](confirmation/README.md) measures the offset from reference stars and recovers C’s motion independently of the Gaia fit for C.
 
 ## Classification and mass
 
@@ -91,7 +91,7 @@ The [follow-up orbit check](orbit/README.md) adds measurements for A and B to ex
 
 The primary’s motion depends on the baseline. Relative to Tycho-2, Hipparcos and the Hipparcos-to-Gaia displacement, the candidate’s tangential speeds are 0.94, 0.84 and 1.35 km/s. The Gaia-only value of 2.29 km/s exceeds the projected escape ceiling. Motion within Alcor AB could affect the primary’s short-baseline measurement. A reliable systemic velocity and an independent radial velocity are needed.
 
-Wonder counted nine nearby co-movers inside 10°. Reusing that count and excluding the primary gives about 6.65 × 10⁻⁶ expected neighbors at this radius under uniform surface density. The cache does not contain the entire original 38–43.5 mas control sample. The figure is a local area scaling, with no search-wide correction or posterior probability attached.
+Wonder counted nine nearby co-movers inside 10°. Reusing that count and excluding the primary gives about 6.65 × 10⁻⁶ expected neighbors at this radius under uniform surface density. The original cache lacked the full 38–43.5 mas control sample. A [follow-up query](confirmation/results/nearby_matches.csv) recovered the nine individual matches. The figure is a local area scaling, with no search-wide correction or posterior probability attached.
 
 ## Credits and environment
 

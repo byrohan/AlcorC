@@ -1,0 +1,8 @@
+{
+  "EPOCH_PARAMETERS_RVS_SINGLE.ecsv": "225b21cdd890d5ba2e8060dd0ba43ca30d0cb60decdd29d9f650233d44a90133",
+  "EPOCH_SPECTRUM_XP.ecsv": "2f57659ae64cdd45fd6f27d1c3f8112d3e203b6fc060b23625c583ed55e286b6",
+  "gaia_field.csv": "c3bebc16222c98dacf4059911ab64c6dd79dadcf9a4fc58db4e5543b5bd56e50",
+  "gaia_nearby.csv": "552b54dd68deea8e6a2db593fa07d874c2eb004cb9a6b126279c9b42a882906c",
+  "ps1_field.csv": "35dbdd0e23c6d0b1416fc8df885fbf079cb5319481e60512798c2eb189eebce8",
+  "ukirt_field.csv": "fabefaf31eb5bb1586a48dcae058b6668d02aa095e9c20445206b92441e5046e"
+}

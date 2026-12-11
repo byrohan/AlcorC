@@ -30,7 +30,7 @@ The closest pair is also the only one with consistent parallaxes. At 24.59 parse
 
 **Distance.** I fit position, motion and parallax to 596 Gaia measurements, retaining 595 after clipping. I get **40.608 ± 0.177 mas**. Resampling entire transits gives a slightly larger uncertainty of 0.218 mas. Alcor’s catalog parallax is 40.587 ± 0.058 mas. Splitting the measurements by date and scan direction recovers the same distance.
 
-**Motion.** From 2MASS, SDSS and Pan-STARRS1 positions alone I get an eastward motion of **115.1 ± 9.0 mas/yr**. The Gaia fit gives 114.54 ± 0.10. I projected that fit beyond the last Gaia observation, including annual parallax. The [May 2023 UKIRT position](results/positions.csv) lies **0.100″** from the prediction. The northward component is less precise and shows offsets between surveys.
+**Motion.** From 2MASS, SDSS and Pan-STARRS1 positions alone I get an eastward motion of **115.1 ± 9.0 mas/yr**. The Gaia fit gives 114.54 ± 0.10. I projected that fit beyond the last Gaia observation, including annual parallax. The [May 2023 UKIRT position](results/positions.csv) lies **0.100″** from the prediction. In a [new test with nearby stars](confirmation/README.md), calibrating the same UKIRT exposure with 44 other stars reduces that distance to **0.013″**. Over 8.32 years, the measured shift agrees with C’s predicted motion to **0.022″**. A feature fixed relative to A would miss by 0.170–0.182″.
 
 **Spectrum.** I compared the calibrated Gaia red spectrum with [72 known dwarfs](results/templates.csv). The closest match was **2MASSW J1155395−372735**, an L2 dwarf. All [ten fits](results/windows.csv) across different wavelength ranges and signal-to-noise cuts favored L2. The interpolated minimum is L1.76. Withholding each reference spectrum in turn gives an RMS error of 0.65 subtype near the target, so I report **L2 ± 1**. UKIRT infrared magnitudes independently suggest L1.5–L1.7.
 
@@ -56,6 +56,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 python reproduce.py
 python orbit_check.py
+python confirmation_check.py
 python -m unittest -v
 ```
 
@@ -69,3 +70,5 @@ python reproduce.py --recalibrate --out replay
 The default run verifies the [input checksums](inputs.json) and rebuilds [results](results/) from the included files. The optional run checks the newly calibrated fluxes against the portable cache and uses the new fluxes in the analysis. See [Methods](METHODS.md) for the exact inputs, uncertainties and differences from Wonder.
 
 The separate [orbit check](orbit/README.md) uses the same environment. It adds a small set of measurements for Alcor A and B and writes its own [outputs](orbit/results/).
+
+The [additional checks](confirmation/README.md) use about 0.5 MB of [small archive extracts](confirmation/SOURCES.md) to test the infrared motion, field density, spectra and orbital geometry. They rerun the inner-orbit fit and write [separate results](confirmation/results/).

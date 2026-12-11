@@ -3,3 +3,5 @@ data/** -text
 *.png binary
 orbit/inputs/** -text
 orbit/inputs/hgca.txt -diff
+confirmation/inputs/** -text
+confirmation/inputs/*.ecsv -diff
