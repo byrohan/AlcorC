@@ -1,3 +1,5 @@
 * text=auto eol=lf
 data/** -text
 *.png binary
+orbit/inputs/** -text
+orbit/inputs/hgca.txt -diff

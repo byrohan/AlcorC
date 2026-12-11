@@ -42,7 +42,7 @@ The closest pair is also the only one with consistent parallaxes. At 24.59 parse
 
 The [mass estimates](results/masses.csv) assume the object shares the [Ursa Major group’s age](https://openresearch-repository.anu.edu.au/bitstreams/9ecb9108-2ff7-4379-9362-a6121b482709/download#page=14). The 51–66 Jupiter-mass range describes the spread among models and measurements at 414 million years. At 625 million years the highest estimate reaches the hydrogen-burning boundary. There is no direct mass measurement.
 
-The data favor a physical association. **A bound orbit remains unconfirmed.** Long-baseline estimates of Alcor’s motion give relative speeds of 0.84–1.35 km/s on the sky. The shorter Gaia comparison gives 2.29 km/s, above the estimated escape-speed ceiling of 2.18 km/s. A better measurement of the Alcor system’s center-of-mass motion and a radial velocity for the candidate would test this interpretation.
+**A bound orbit is plausible but unconfirmed.** The direct Gaia comparison with Alcor A gives 2.29 km/s on the sky. In a [follow-up analysis](orbit/README.md) I found measurable curvature in Alcor A’s own motion. Modeling A and its known companion B without using C gives a relative speed for C of **1.04–1.26 km/s** across seven fits. This falls below the 2.18 km/s escape ceiling. The interval shows sensitivity to modeling choices. The radial velocity of C and its separation along the line of sight remain unknown.
 
 Alcor C is a working name. Gaia already lists the source and includes the pair in its automated multiples table. This reproduction tests the identification and physical interpretation. It cannot establish publication priority or confirm a new planet.
 
@@ -55,6 +55,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python reproduce.py
+python orbit_check.py
 python -m unittest -v
 ```
 
@@ -66,3 +67,5 @@ python reproduce.py --recalibrate --out replay
 ```
 
 The default run verifies the [input checksums](inputs.json) and rebuilds [results](results/) from the included files. The optional run checks the newly calibrated fluxes against the portable cache and uses the new fluxes in the analysis. See [Methods](METHODS.md) for the exact inputs, uncertainties and differences from Wonder.
+
+The separate [orbit check](orbit/README.md) uses the same environment. It adds a small set of measurements for Alcor A and B and writes its own [outputs](orbit/results/).

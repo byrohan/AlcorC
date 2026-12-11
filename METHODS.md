@@ -60,7 +60,7 @@ The catalog parallax and this fit use the same Gaia observations. Their agreemen
 
 ## Archival images and positions
 
-[infrared.py](alcor/infrared.py) predicts the April 1999 position and measures the original images. In J and H I mask the source and fit a cubic to each nearby detector column. For Ks I subtract the opposite side of Alcor’s halo after optimizing the rotation center, scale and offset. I use a three-pixel aperture and a sky annulus from six to ten pixels. As the field-star calibration catalog was absent, I reuse Wonder’s fitted zero points. The source location was guided by Gaia, so the image recovery is conditional on a predicted position.
+[infrared.py](alcor/infrared.py) predicts the April 1999 position and measures the original images. In J and H I mask the source and fit a cubic to each nearby detector column. For Ks I subtract the opposite side of Alcor’s halo after optimizing the rotation center, scale and offset. I use a three-pixel aperture and a sky annulus from six to ten pixels. As the field-star calibration catalog was absent, I reuse Wonder’s fitted zero points. The mirror-center starting coordinate is preserved under the name `wonder_mirror_seed_deg`. The [epoch check](orbit/README.md#coordinate-check) reports the effect of using the original Hipparcos position. The source location was guided by Gaia, so the image recovery is conditional on a predicted position.
 
 [ground.py](alcor/ground.py) uses Wonder’s calibrated J/H centroids, the SDSS position and 20 of 23 Pan-STARRS1 detections after a three-sigma cut. A straight-line fit uses 350 mas for J/H, 150 mas for SDSS and the empirical Pan-STARRS1 scatter per axis. Gaia defines the coordinate origin but supplies no slope or parallax to this early fit. The two 2MASS centroids share a night, so formal errors may understate correlated systematics.
 
@@ -84,6 +84,8 @@ The UKIRT-only errors assume 60 mas per date. The combined fit uses 100 mas for 
 [models.py](alcor/models.py) uses the Gaia ultracool-dwarf temperature of 2011 ± 87 K and absolute infrared magnitudes. It interpolates at fixed mass in log age, then inverts each observable separately. The reference age is 414 ± 23 Myr from Jones et al. (2015). The older grids use CIT magnitudes. Following Wonder, I compare MKO and 2MASS measurements directly against those grids, so filter differences add systematic uncertainty. The indicators have shared inputs. I report the envelope of their point estimates, without treating it as a confidence interval. The 0.072 solar-mass reference depends on composition and model assumptions.
 
 ## Association and binding
+
+The [follow-up orbit check](orbit/README.md) adds measurements for A and B to examine the primary’s acceleration. The numbers below describe the initial reproduction using the Wonder cache alone.
 
 [dynamics.py](alcor/dynamics.py) assumes 2.16 solar masses. I ran four million draws per eccentricity distribution, using a thermal distribution and a uniform distribution on [0, 0.95]. Semimajor axes were log-uniform between 100 and 100,000 au, mean anomalies uniform and orientations isotropic. I retained projected separations within 3% of the measurement. The median periods of 16,073 and 18,413 years are conditional model predictions. A simulation restricted to bound orbits cannot estimate the probability of binding.
 

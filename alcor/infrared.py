@@ -82,7 +82,7 @@ def propagate(radec, motion, dt):
 def measure(obj, meta):
     epoch = meta["2mass_epoch"]
     position = propagate([obj.ra, obj.dec], [obj.pmra, obj.pmdec], epoch-2017.5)
-    host = propagate(meta["hip_position_1991_25"], meta["host_pm"]["Hipparcos"], epoch-1991.25)
+    host = propagate(meta["wonder_mirror_seed_deg"], meta["host_pm"]["Hipparcos"], epoch-1991.25)
     mags, offsets = {}, {}
     for b in "jhk":
         a, w = image(f"2mass_{b}_990403_0410220")

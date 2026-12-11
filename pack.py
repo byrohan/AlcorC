@@ -68,7 +68,7 @@ def pack(source):
                  "dec": 54.9969596057432},
         "ap_xp": ap, "host_pm": {"Tycho-2": [119., -18.3],
             "Hipparcos": [120.21, -16.04], "Hipparcos to DR4": [117.2, -22.9]},
-        "hip_position_1991_25": [201.30640764, 54.98795966],
+        "wonder_mirror_seed_deg": [201.30640764, 54.98795966],
         "host_id": str(min(gaia["gaia_source"], key=lambda r: r["phot_g_mean_mag"])["source_id"]),
         "gbms_pairs": [[r["source_id1"], r["source_id2"]] for r in gaia["gbms_multiples"]],
         "group_age_myr": 414, "group_age_error_myr": 23,

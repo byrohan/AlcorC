@@ -9,8 +9,8 @@ from .common import DATA
 YEAR_NS = 365.25 * 86400 * 1e9
 
 
-def observations(sid):
-    t = Table.read(DATA / "astrometry.ecsv", format="ascii.ecsv")
+def observations(sid, path=DATA / "astrometry.ecsv"):
+    t = Table.read(path, format="ascii.ecsv")
     if str(t.meta["source_id"]) != sid:
         raise ValueError("Epoch astrometry does not belong to search result")
     rows = []
